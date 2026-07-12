@@ -1,4 +1,4 @@
-"""Pipeline orchestrator — embeddings, contradiction detection, scoring, export.
+"""Pipeline orchestrator - embeddings, contradiction detection, scoring, export.
 
 TODO:
 - run_pipeline(dry_run=True, use_live_embeddings=False) -> PipelineArtifacts

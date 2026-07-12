@@ -31,7 +31,7 @@ AGE_PENALTY_PER_MONTH = 0.2
 AGE_PENALTY_MAX = 30.0
 
 # An explicit SUPERSEDES classification is the strongest stale-guidance
-# signal in this prototype — it means a newer recommendation replaces the
+# signal in this prototype - it means a newer recommendation replaces the
 # older one for the same clinical question.
 SUPERSEDED_PENALTY = 50.0
 

@@ -1,18 +1,18 @@
 /**
- * Guideline Rot dashboard — reads public Firestore collections client-side.
+ * Guideline Rot dashboard - reads public Firestore collections client-side.
  *
  * SECURITY NOTE (surprises people from traditional backends):
  * The Firebase *web* config (apiKey, projectId, etc.) is designed to ship in
  * browser code. It identifies your Firebase project to Google's SDK, not who
  * may read or write data. Real access control lives in Firestore security rules
  * (read-only here; writes only via Admin SDK in GitHub Actions). This is
- * different from a service-account JSON or server API key — those must never
+ * different from a service-account JSON or server API key - those must never
  * appear in the frontend.
  *
  * GEMINI Q&A KEY (also exposed client-side):
  * geminiQaConfig.apiKey is sent to generativelanguage.googleapis.com from the
  * browser. It MUST be a separate demo key with HTTP referrer restrictions in
- * Google AI Studio before deploying — see firebase-config.example.js.
+ * Google AI Studio before deploying - see firebase-config.example.js.
  */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
@@ -55,11 +55,11 @@ let recommendations = [];
 
 function formatScore(value) {
   const num = Number(value);
-  return Number.isFinite(num) ? num.toFixed(1) : "—";
+  return Number.isFinite(num) ? num.toFixed(1) : "-";
 }
 
 function formatTimestamp(value) {
-  if (!value) return "—";
+  if (!value) return "-";
   const date = new Date(value);
   return Number.isNaN(date.getTime())
     ? String(value)
@@ -113,7 +113,7 @@ function normalizeRecommendation(docSnap) {
   return {
     id: docSnap.id,
     topic: data.topic ?? docSnap.id,
-    grade: current?.grade ?? "—",
+    grade: current?.grade ?? "-",
     score: Number(data.current_score ?? current?.trust_score ?? 0),
     why: deriveWhy(history),
     updatedAt: data.updated_at ?? null,
@@ -137,7 +137,7 @@ function normalizeLocalTopic(topicEntry) {
   return {
     id: topicSlug(topicEntry.topic),
     topic: topicEntry.topic,
-    grade: current?.grade ?? "—",
+    grade: current?.grade ?? "-",
     score: Number(topicEntry.current_score ?? current?.trust_score ?? 0),
     why: deriveWhy(history),
     updatedAt: null,
@@ -198,7 +198,7 @@ function renderDemoBanner() {
   if (!banner) return;
   banner.hidden = false;
   banner.textContent =
-    "Local demo mode — data loaded from web/data/trust_scores.json. Configure Firebase in firebase-config.js for production.";
+    "Local demo mode - data loaded from web/data/trust_scores.json. Configure Firebase in firebase-config.js for production.";
 }
 
 function tokenize(text) {
@@ -474,7 +474,7 @@ function startQaCooldown() {
       return;
     }
     const seconds = Math.ceil(remaining / 1000);
-    note.textContent = `Free-tier cooldown — next question in ${seconds}s`;
+    note.textContent = `Free-tier cooldown - next question in ${seconds}s`;
     window.setTimeout(tick, 250);
   };
   tick();
@@ -681,7 +681,7 @@ function renderHealth(health) {
 
   container.innerHTML = `
     <article class="stat-pill">
-      <p class="stat-pill-value">${health.topic_count ?? "—"}</p>
+      <p class="stat-pill-value">${health.topic_count ?? "-"}</p>
       <p class="stat-pill-label">Topics</p>
     </article>
     <article class="stat-pill warn">
@@ -689,7 +689,7 @@ function renderHealth(health) {
       <p class="stat-pill-label">Stale flags</p>
     </article>
     <article class="stat-pill">
-      <p class="stat-pill-value">${health.recommendation_count ?? "—"}</p>
+      <p class="stat-pill-value">${health.recommendation_count ?? "-"}</p>
       <p class="stat-pill-label">Records</p>
     </article>
   `;

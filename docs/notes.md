@@ -11,7 +11,7 @@ Placeholder for design decisions and open questions.
 
 - Current guidance: 0
 - Superseded: 50 base + up to 20 time + up to 20 grade change + up to 10 semantic drift
-- Deterministic and explainable — no LLM scoring
+- Deterministic and explainable - no LLM scoring
 
 ## Secrets
 

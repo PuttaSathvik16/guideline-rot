@@ -17,4 +17,4 @@ jobs:
   placeholder:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Workflow scaffold — implementation pending"
+      - run: echo "Workflow scaffold - implementation pending"

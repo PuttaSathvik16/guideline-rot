@@ -9,6 +9,6 @@ beautifulsoup4>=4.12
 pyyaml>=6.0
 pydantic>=2.7
 
-# Dev / test (optional — install with: pip install -r requirements-dev.txt)
+# Dev / test (optional - install with: pip install -r requirements-dev.txt)
 # pytest>=8.2
 # ruff>=0.4

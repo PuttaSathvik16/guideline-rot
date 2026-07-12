@@ -1,5 +1,5 @@
 /**
- * Style guide — renders design system components with static demo values.
+ * Style guide - renders design system components with static demo values.
  * No live Firestore or pipeline data.
  */
 

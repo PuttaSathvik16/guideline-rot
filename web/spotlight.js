@@ -1,5 +1,5 @@
 /**
- * Spotlight selection — score-gated alarm using canonical STALE_THRESHOLD.
+ * Spotlight selection - score-gated alarm using canonical STALE_THRESHOLD.
  */
 
 import { STALE_THRESHOLD } from "./design-system/trust-state.js";

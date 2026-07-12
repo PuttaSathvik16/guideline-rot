@@ -1,4 +1,4 @@
-"""Firestore package — write trust scores to Firebase (Spark plan)."""
+"""Firestore package - write trust scores to Firebase (Spark plan)."""
 
 from firestore.writer import publish_trust_scores, write_trust_scores
 

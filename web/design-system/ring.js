@@ -1,5 +1,5 @@
 /**
- * Circular progress Ring — stroke-based SVG, WHOOP-style.
+ * Circular progress Ring - stroke-based SVG, WHOOP-style.
  */
 
 import { animateCount } from "./animate.js";

@@ -2,7 +2,7 @@
  * Copy to firebase-config.js and fill in values from Firebase Console:
  * Project settings → General → Your apps → Web app config.
  *
- * firebase-config.js is gitignored — safe to keep locally, never commit secrets
+ * firebase-config.js is gitignored - safe to keep locally, never commit secrets
  * you do not intend to publish (service account JSON stays out of the browser).
  */
 export const firebaseConfig = {
@@ -18,7 +18,7 @@ export const firebaseConfig = {
 export const useLocalDemo = false;
 
 /**
- * ⚠️  BROWSER-EXPOSED GEMINI KEY — REFERRER RESTRICTION REQUIRED BEFORE DEPLOY
+ * ⚠️  BROWSER-EXPOSED GEMINI KEY - REFERRER RESTRICTION REQUIRED BEFORE DEPLOY
  *
  * This key is shipped in client-side JavaScript and can be extracted from the
  * page source. It MUST NOT be the same key used by the GitHub Actions pipeline.

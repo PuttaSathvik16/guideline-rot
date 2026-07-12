@@ -6,5 +6,5 @@ TODO:
 - Request cap via PIPELINE_MAX_EMBED_REQUESTS to protect free tier
 - DeterministicEmbeddingClient stub for offline/tests (no API key required)
 
-Never configure Vertex AI — use Google AI Studio endpoint only.
+Never configure Vertex AI - use Google AI Studio endpoint only.
 """

@@ -12,13 +12,13 @@ flowchart TB
     subgraph batch ["Scheduled batch pipeline"]
         direction TB
         USPSTF["USPSTF Prevention TaskForce API"]
-        GHA["GitHub Actions — refresh_pipeline.yml"]
-        ING["Ingestion — uspstf_client.py"]
-        EMB["Embed and classify — embed_and_classify.py"]
-        GEMINI_BATCH["Gemini API — embeddings and LLM judge"]
-        SCORE["Trust scoring — trust_score.py"]
-        WRITER["Firestore writer — writer.py"]
-        FS[("Firestore — Spark plan")]
+        GHA["GitHub Actions - refresh_pipeline.yml"]
+        ING["Ingestion - uspstf_client.py"]
+        EMB["Embed and classify - embed_and_classify.py"]
+        GEMINI_BATCH["Gemini API - embeddings and LLM judge"]
+        SCORE["Trust scoring - trust_score.py"]
+        WRITER["Firestore writer - writer.py"]
+        FS[("Firestore - Spark plan")]
 
         GHA --> ING
         USPSTF --> ING
@@ -31,12 +31,12 @@ flowchart TB
 
     subgraph live ["Live browser path"]
         direction TB
-        HOST["Firebase Hosting — static web/"]
-        DASH["Dashboard — metrics, leaderboard, digest, Q&A"]
+        HOST["Firebase Hosting - static web/"]
+        DASH["Dashboard - metrics, leaderboard, digest, Q&A"]
         BROWSER["Visitor browser"]
-        MATCH["Topic match — keyword overlap on loaded data"]
-        GEMINI_QA["Gemini API — generativelanguage.googleapis.com"]
-        QA["Q&A answer — trust-aware response"]
+        MATCH["Topic match - keyword overlap on loaded data"]
+        GEMINI_QA["Gemini API - generativelanguage.googleapis.com"]
+        QA["Q&A answer - trust-aware response"]
 
         FS --> DASH
         HOST --> DASH
@@ -55,19 +55,19 @@ flowchart TB
 
 ![Guideline Rot dashboard showing corpus trust ring, secondary metrics, trust trend chart, and stale-guidance spotlight](docs/images/dashboard-overview.png)
 
-*Overview — corpus trust score hero ring, tracked/superseded metrics, trust trend chart, and spotlight on the lowest-trust stale citation.*
+*Overview - corpus trust score hero ring, tracked/superseded metrics, trust trend chart, and spotlight on the lowest-trust stale citation.*
 
 ![Trust decay leaderboard listing superseded USPSTF topics with trust rings, status labels, grades, and publication dates](docs/images/trust-leaderboard.png)
 
-*Leaderboard — per-record trust rings and supersession status, with topic search and grade filters.*
+*Leaderboard - per-record trust rings and supersession status, with topic search and grade filters.*
 
 ![Change digest feed showing reverse-chronological pipeline events with trust-colored dots](docs/images/change-digest.png)
 
-*Change digest — pipeline changelog entries (score shifts, status changes, quiet-run collapse) in journal style.*
+*Change digest - pipeline changelog entries (score shifts, status changes, quiet-run collapse) in journal style.*
 
 ![Ask a Question section with trust-aware answer, optional generic AI comparison toggle, and trust gap highlight](docs/images/qa-demo.png)
 
-*Q&A demo — trust-aware Gemini answer beside an opt-in generic comparison that omits staleness auditing.*
+*Q&A demo - trust-aware Gemini answer beside an opt-in generic comparison that omits staleness auditing.*
 
 ## Why this is free
 
@@ -77,7 +77,7 @@ Every external service in this repo runs on a free tier. No credit card or billi
 | --- | --- | --- |
 | **GitHub Actions** | Weekly pipeline (`refresh_pipeline.yml`) on `ubuntu-latest` | Free for public repositories (minute quotas apply) |
 | **USPSTF Prevention TaskForce API** | Current recommendation ingestion | Free; request an API key from `uspstfpda@ahrq.gov` |
-| **Google AI Studio (Gemini API)** | Pipeline embeddings + classification judge; browser Q&A | Free tier via `generativelanguage.googleapis.com` — **not** Vertex AI |
+| **Google AI Studio (Gemini API)** | Pipeline embeddings + classification judge; browser Q&A | Free tier via `generativelanguage.googleapis.com` - **not** Vertex AI |
 | **Firebase Spark** | Firestore (read-only rules for clients) + Hosting for `web/` | Spark plan; no Blaze upgrade needed |
 | **Firebase Admin SDK** | Server-side Firestore writes in Actions | Included with Spark Firestore |
 
@@ -122,7 +122,7 @@ Request a Prevention TaskForce API key from `uspstfpda@ahrq.gov` and set `USPSTF
 
 ### 4. Firebase Spark project
 
-1. Create a project at [Firebase Console](https://console.firebase.google.com/) — stay on the **Spark** plan.
+1. Create a project at [Firebase Console](https://console.firebase.google.com/) - stay on the **Spark** plan.
 2. Enable **Firestore** (Native mode).
 3. Register a **Web app** and copy the config object.
 4. Create a **service account** key (Project settings → Service accounts → Generate new private key) for pipeline writes. Save locally; never commit it.
@@ -136,9 +136,9 @@ cp web/firebase-config.example.js web/firebase-config.js
 
 Edit `web/firebase-config.js`:
 
-- `firebaseConfig` — web app values from the console
-- `geminiQaConfig.apiKey` — a **second** AI Studio key, restricted to your Hosting referrers before deploy (see Limitations)
-- `useLocalDemo` — set to `false` for production
+- `firebaseConfig` - web app values from the console
+- `geminiQaConfig.apiKey` - a **second** AI Studio key, restricted to your Hosting referrers before deploy (see Limitations)
+- `useLocalDemo` - set to `false` for production
 
 Set local pipeline credentials in `.env`:
 
@@ -206,11 +206,11 @@ After deploy, run the GitHub Actions workflow once (or the local pipeline) so `r
 
 **Client-side Gemini key exposure.** The Q&A demo calls `generativelanguage.googleapis.com` directly from the browser. The key is visible in page source and network traffic. Mitigation: use a dedicated demo key (not the pipeline key), set **HTTP referrer restrictions** in AI Studio to your Firebase Hosting domains (`https://<project>.web.app/*`, `https://<project>.firebaseapp.com/*`), and keep daily quotas low. Referrer restriction limits abuse to your origin; it does not make the key secret.
 
-**LLM judge in the classification step.** Pair labels (`SUPERSEDES` vs `REAFFIRMS` vs `UNRELATED`) come from `gemini-2.5-flash-lite` with structured JSON output. That step is not fully deterministic — re-runs can disagree on borderline pairs. The Trust Decay Score formula itself is rule-based and auditable once labels are fixed; the uncertainty sits upstream in classification, not in the arithmetic.
+**LLM judge in the classification step.** Pair labels (`SUPERSEDES` vs `REAFFIRMS` vs `UNRELATED`) come from `gemini-2.5-flash-lite` with structured JSON output. That step is not fully deterministic - re-runs can disagree on borderline pairs. The Trust Decay Score formula itself is rule-based and auditable once labels are fixed; the uncertainty sits upstream in classification, not in the arithmetic.
 
 **USPSTF scope only.** This corpus covers USPSTF preventive-care recommendations from the Prevention TaskForce API plus a small archived seed for version history. It does not include CDC, specialty society guidelines, FDA labeling, local protocols, or inpatient order sets. A low trust score here means "stale relative to this USPSTF snapshot," not "wrong for every clinical context."
 
-**Q&A retrieval is intentionally simple.** The browser matches questions by keyword/topic overlap against loaded Firestore rows — not embeddings. That keeps the demo free and dependency-free but misses semantic matches a vector index would catch.
+**Q&A retrieval is intentionally simple.** The browser matches questions by keyword/topic overlap against loaded Firestore rows - not embeddings. That keeps the demo free and dependency-free but misses semantic matches a vector index would catch.
 
 **Not clinical software.** Research and portfolio artifact only. No PHI. Do not use for patient care decisions.
 

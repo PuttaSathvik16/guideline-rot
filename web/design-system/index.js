@@ -1,5 +1,5 @@
 /**
- * Guideline Rot design system — public API
+ * Guideline Rot design system - public API
  */
 
 export { animateCount } from "./animate.js";

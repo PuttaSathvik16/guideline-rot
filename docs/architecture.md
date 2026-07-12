@@ -1,6 +1,6 @@
 # Architecture
 
-> Placeholder — diagram and narrative to be completed during implementation.
+> Placeholder - diagram and narrative to be completed during implementation.
 
 ## System overview
 

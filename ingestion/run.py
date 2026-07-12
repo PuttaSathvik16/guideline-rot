@@ -1,4 +1,4 @@
-"""Ingestion orchestrator — fetch and parse all manifest entries.
+"""Ingestion orchestrator - fetch and parse all manifest entries.
 
 TODO:
 - ingest_manifest(manifest, cache_dir, html_overrides) -> list[StatementVersion]

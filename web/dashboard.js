@@ -1,5 +1,5 @@
 /**
- * Guideline Rot — full dashboard (design system + Firestore / local demo).
+ * Guideline Rot - full dashboard (design system + Firestore / local demo).
  */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
@@ -28,7 +28,7 @@ const QA_COOLDOWN_MS = 8000;
 const GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta";
 const DESKTOP_MQ = window.matchMedia("(min-width: 1024px)");
 
-// USPSTF published topic catalog size — not the count this project ingests.
+// USPSTF published topic catalog size - not the count this project ingests.
 // Reflects the USPSTF preventive-service recommendation library as of July 2026,
 // per the Task Force's 2024 Annual Report to Congress (90 recommendation statements).
 // Update this constant if ingestion later expands to the full USPSTF catalog.
@@ -66,7 +66,7 @@ function escapeHtml(v) {
 
 function formatScore(v) {
   const n = Number(v);
-  return Number.isFinite(n) ? n.toFixed(1) : "—";
+  return Number.isFinite(n) ? n.toFixed(1) : "-";
 }
 
 function relativeTime(iso) {
@@ -130,7 +130,7 @@ function normalizeTopic(data, id) {
   return {
     id: id ?? data.topic,
     topic: data.topic ?? id,
-    grade: current?.grade ?? "—",
+    grade: current?.grade ?? "-",
     score: Number(data.current_score ?? current?.trust_score ?? 0),
     why: deriveWhy(history),
     history,
@@ -440,7 +440,7 @@ function renderTrendChart() {
 
 function spotlightChangeText(row) {
   const { prior, current } = diffForRecord(row.entry, row.history);
-  if (!prior || !current) return "Single version in corpus — no prior guidance to compare.";
+  if (!prior || !current) return "Single version in corpus - no prior guidance to compare.";
   const gradeBit =
     prior.grade !== current.grade
       ? `Grade shifted ${prior.grade} → ${current.grade}. `
@@ -693,7 +693,7 @@ function renderLeaderboard() {
         </div>
         <span class="dash-row__statuscol" data-state="${state}">${escapeHtml(row.why)}</span>
         <span class="dash-row__grade">${escapeHtml(row.grade)}</span>
-        <span class="dash-row__date">${escapeHtml(row.publicationDate ?? "—")}</span>
+        <span class="dash-row__date">${escapeHtml(row.publicationDate ?? "-")}</span>
       `;
       btn.querySelector(".dash-row__ring").replaceChildren(
         createRing({ value: row.score, size: "sm", label: "", animate: false, decimals: 0 }),
@@ -734,7 +734,7 @@ function openDiffPanel(row) {
   title.innerHTML = `
     <p class="dash-panel__eyebrow" data-state="${rowStatusState(row)}">${escapeHtml(row.why)}</p>
     <h3 class="dash-panel__topic">${escapeHtml(row.topic)}</h3>
-    <p class="dash-panel__meta">${escapeHtml(row.population)} · Grade ${escapeHtml(row.grade)} · Reviewed ${escapeHtml(row.publicationDate ?? "—")}</p>
+    <p class="dash-panel__meta">${escapeHtml(row.population)} · Grade ${escapeHtml(row.grade)} · Reviewed ${escapeHtml(row.publicationDate ?? "-")}</p>
   `;
 
   const ringHost = document.createElement("div");
@@ -819,7 +819,7 @@ function localGenericDemoAnswer(matches) {
   const rec = matches[0];
   const cur = rec.current;
   const pop = cur?.population ?? "the relevant population";
-  const grade = cur?.grade ?? "—";
+  const grade = cur?.grade ?? "-";
   return (
     `USPSTF guidance on ${rec.topic.toLowerCase()} applies to ${pop} (grade ${grade}). ` +
     `Follow current preventive-care guidance for screening intervals and age thresholds. ` +
@@ -996,7 +996,7 @@ function bindQa() {
     err.hidden = true;
 
     if (!matches.length) {
-      err.textContent = "No matching topic — try breast, colorectal, lung, or prostate.";
+      err.textContent = "No matching topic - try breast, colorectal, lung, or prostate.";
       err.hidden = false;
       panel.hidden = true;
       qaSession = null;
@@ -1058,7 +1058,7 @@ function startCooldown() {
       note.hidden = true;
       return;
     }
-    note.textContent = `Cooldown — ${Math.ceil(left / 1000)}s`;
+    note.textContent = `Cooldown - ${Math.ceil(left / 1000)}s`;
     setTimeout(tick, 250);
   };
   tick();
@@ -1071,7 +1071,7 @@ function showDemoBanner() {
   const b = document.getElementById("demo-banner");
   if (b) {
     b.hidden = false;
-    b.textContent = "Local demo — web/data/trust_scores.json + corpus_history.json + changelog.json";
+    b.textContent = "Local demo - web/data/trust_scores.json + corpus_history.json + changelog.json";
   }
 }
 

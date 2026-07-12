@@ -1,5 +1,5 @@
 /**
- * Card component — hero, tile, and compact variants.
+ * Card component - hero, tile, and compact variants.
  */
 
 /** @typedef {'hero' | 'tile' | 'compact'} CardVariant */

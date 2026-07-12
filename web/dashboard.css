@@ -1,6 +1,6 @@
 @import "./design-system/components.css";
 
-/* Dashboard layout — extends design system */
+/* Dashboard layout - extends design system */
 
 .dash-shell {
   max-width: var(--ds-max-width);
@@ -920,7 +920,7 @@
     display: none;
   }
 
-  /* Row 4: Q&A — input/examples left third, answer right two-thirds */
+  /* Row 4: Q&A - input/examples left third, answer right two-thirds */
   .dash-coach {
     display: grid;
     grid-template-columns: 1fr 2fr;
