@@ -220,4 +220,4 @@ Recommendation text and grades come from the [U.S. Preventive Services Task Forc
 
 ## License
 
-See repository license file if present. USPSTF content remains subject to its own terms and attribution requirements.
+This project is licensed under the MIT License, see [LICENSE](LICENSE) for details. USPSTF content remains subject to its own terms and attribution requirements; this repo's license covers the code, not the underlying guideline data.
