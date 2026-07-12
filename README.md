@@ -2,7 +2,6 @@
 
 **Guideline Rot: A Temporal Trust-Decay Framework for Detecting Superseded Clinical Guidance in Retrieval-Augmented Systems**
 
-**Live demo:** [Live demo](YOUR_FIREBASE_URL_HERE)
 
 Retrieval-augmented LLM systems often surface preventive-care guidance without knowing whether it has been superseded, downgraded, or left to age out. That is a documented failure mode: models answer confidently from stale corpus chunks, and users have no signal that the underlying recommendation changed years ago. This project ingests USPSTF recommendations, detects version drift with embeddings plus an LLM judge, computes an auditable Trust Decay Score per topic, and publishes the results to a public dashboard where low-trust guidance is visible before it reaches an end user.
 
