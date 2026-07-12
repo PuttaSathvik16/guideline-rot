@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0B0B0F" />
+    <title>Guideline Rot</title>
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body class="ds-body">
+    <div class="dash-shell">
+      <header class="dash-header">
+        <span class="dash-logo">GUIDELINE ROT</span>
+        <a class="dash-link" href="style-guide.html">Design system</a>
+      </header>
+
+      <p id="demo-banner" class="demo-banner" hidden></p>
+
+      <!-- 1. Hero -->
+      <section class="dash-section dash-hero" id="section-hero" aria-live="polite">
+        <div id="hero-ring"></div>
+        <p class="ds-caption dash-hero__caption">Corpus Trust Score</p>
+        <p class="dash-hero__sub" id="hero-updated">Loading…</p>
+      </section>
+
+      <!-- 2. Secondary metrics -->
+      <section class="dash-section" id="section-metrics">
+        <div class="ds-grid ds-grid--4 dash-metrics" id="metrics-row"></div>
+        <p class="dash-coverage" id="metrics-coverage" aria-live="polite"></p>
+      </section>
+
+      <!-- 3. Trust trend -->
+      <section class="dash-section" id="section-trend">
+        <h2 class="dash-section__title">Trust trend</h2>
+        <article class="ds-card dash-chart-card">
+          <div class="dash-chart-wrap">
+            <canvas id="trust-chart" aria-label="Average corpus trust score over time"></canvas>
+          </div>
+        </article>
+      </section>
+
+      <!-- 4. Spotlight -->
+      <section class="dash-section" id="section-spotlight">
+        <div id="spotlight-card"></div>
+      </section>
+
+      <!-- 5. Change digest -->
+      <section class="dash-section" id="section-changelog">
+        <h2 class="dash-section__title">Change digest</h2>
+        <div id="changelog-mount"></div>
+      </section>
+
+      <!-- 6. Leaderboard -->
+      <section class="dash-section" id="section-leaderboard">
+        <h2 class="dash-section__title">Trust decay leaderboard</h2>
+        <div class="dash-lb-controls">
+          <input
+            type="search"
+            id="filter-search"
+            class="dash-lb-search"
+            placeholder="Search topics…"
+            aria-label="Search topics"
+            autocomplete="off"
+          />
+          <div class="dash-toolbar">
+            <div class="dash-toolbar__filters">
+              <label class="dash-filter">
+                <input type="checkbox" id="filter-superseded" />
+                Superseded only
+              </label>
+              <label class="dash-filter dash-grade-filter">
+                <span class="dash-grade-filter__label">Grade</span>
+                <select id="filter-grade" aria-label="Filter by grade">
+                  <option value="all">All</option>
+                  <option value="A">A</option>
+                  <option value="B">B</option>
+                  <option value="C">C</option>
+                  <option value="D">D</option>
+                  <option value="I">I</option>
+                </select>
+              </label>
+            </div>
+            <div class="dash-sort-chips" id="sort-chips"></div>
+          </div>
+        </div>
+        <div class="dash-lb-head" aria-hidden="true">
+          <span></span>
+          <span>Topic</span>
+          <span>Status</span>
+          <span>Grade</span>
+          <span>Reviewed</span>
+        </div>
+        <div class="dash-leaderboard" id="leaderboard" role="list"></div>
+      </section>
+
+      <!-- 7. Q&A -->
+      <section class="dash-section dash-coach" id="section-coach">
+        <h2 class="dash-section__title">Ask a question</h2>
+        <div class="dash-suggestions">
+          <button type="button" class="dash-suggestion" data-q="When should women start breast cancer screening with mammograms?">Breast screening</button>
+          <button type="button" class="dash-suggestion" data-q="Should adults in their 40s get screened for colorectal cancer?">Colorectal screening</button>
+        </div>
+        <form id="qa-form">
+          <textarea id="qa-input" rows="2" placeholder="Ask about preventive-care guidance…" required></textarea>
+          <div class="dash-coach__actions">
+            <button type="submit" class="dash-coach__btn" id="qa-submit">Ask Coach</button>
+          </div>
+        </form>
+        <p id="qa-cooldown" class="ds-label" hidden style="margin-top:0.5rem"></p>
+        <div id="qa-answers-panel" hidden aria-live="polite">
+          <div class="dash-qa-compare-bar">
+            <label class="dash-qa-compare-toggle">
+              <input type="checkbox" id="qa-compare-toggle">
+              <span>Compare to a generic AI assistant</span>
+            </label>
+          </div>
+          <div class="dash-qa-answers" id="qa-answers">
+            <article id="qa-primary-card" class="dash-answer dash-answer--primary">
+              <p class="dash-answer__label">Guideline Rot (trust-aware)</p>
+              <div class="dash-answer__top" id="qa-answer-top"></div>
+              <div class="dash-answer__text" id="qa-answer-text"></div>
+            </article>
+            <div id="qa-contrast-connector" class="dash-qa-contrast" hidden aria-hidden="true">
+              <span class="dash-qa-contrast__badge">Trust gap</span>
+              <span class="dash-qa-contrast__arrow" aria-hidden="true">→</span>
+            </div>
+            <article id="qa-compare-card" class="dash-answer dash-answer--compare" hidden>
+              <p class="dash-answer__label">Generic AI assistant (no trust auditing)</p>
+              <p class="dash-answer__loading ds-label" id="qa-compare-loading" hidden>Loading comparison…</p>
+              <div class="dash-answer__text" id="qa-compare-text"></div>
+            </article>
+          </div>
+        </div>
+        <p id="qa-error" class="dash-error" hidden role="alert"></p>
+      </section>
+
+      <!-- 8. Footer -->
+      <footer class="dash-footer" id="section-footer">
+        <h3>Why this is free</h3>
+        <p>GitHub Actions, Google AI Studio, USPSTF API, Firebase Spark (Firestore + Hosting). No billing account required.</p>
+        <h3>Limitations</h3>
+        <p>Browser Gemini key is referrer-restricted but visible in source. Classification uses an LLM judge; scores are rule-based given those labels. USPSTF preventive guidance only — not clinical advice.</p>
+      </footer>
+    </div>
+
+    <!-- Desktop diff slide-out (mobile keeps inline expand) -->
+    <div id="diff-backdrop" class="dash-panel-backdrop" hidden></div>
+    <aside id="diff-panel" class="dash-panel" hidden aria-hidden="true" aria-label="Recommendation version diff">
+      <div class="dash-panel__head">
+        <div id="diff-panel-title"></div>
+        <button type="button" id="diff-panel-close" class="dash-panel__close" aria-label="Close diff">✕</button>
+      </div>
+      <div id="diff-panel-body"></div>
+    </aside>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script type="module" src="dashboard.js"></script>
+  </body>
+</html>

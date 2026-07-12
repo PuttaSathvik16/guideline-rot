@@ -1,0 +1,51 @@
+[
+  {
+    "topic": "Breast Cancer Screening",
+    "change_type": "score_change",
+    "old_value": "82.0",
+    "new_value": "95.0",
+    "timestamp": "2026-07-12T15:00:00+00:00"
+  },
+  {
+    "topic": "Colorectal Cancer Screening",
+    "change_type": "status_change",
+    "old_value": "Current",
+    "new_value": "Superseded prior guidance",
+    "timestamp": "2026-06-28T12:00:00+00:00"
+  },
+  {
+    "topic": "Prostate Cancer Screening",
+    "change_type": "status_change",
+    "old_value": "Current",
+    "new_value": "Superseded prior guidance",
+    "timestamp": "2026-06-15T12:00:00+00:00"
+  },
+  {
+    "topic": "",
+    "change_type": "no_changes",
+    "old_value": null,
+    "new_value": "checked",
+    "timestamp": "2026-06-08T12:00:00+00:00"
+  },
+  {
+    "topic": "",
+    "change_type": "no_changes",
+    "old_value": null,
+    "new_value": "checked",
+    "timestamp": "2026-06-01T12:00:00+00:00"
+  },
+  {
+    "topic": "Lung Cancer Screening",
+    "change_type": "score_change",
+    "old_value": "91.0",
+    "new_value": "87.0",
+    "timestamp": "2026-05-20T12:00:00+00:00"
+  },
+  {
+    "topic": "Breast Cancer Screening",
+    "change_type": "new_topic",
+    "old_value": null,
+    "new_value": "82.0",
+    "timestamp": "2026-05-01T12:00:00+00:00"
+  }
+]

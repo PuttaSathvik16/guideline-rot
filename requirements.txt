@@ -1,0 +1,14 @@
+# Core pipeline dependencies (Google AI Studio + Firebase Spark)
+google-genai>=1.0
+firebase-admin>=6.5
+requests>=2.31
+python-dotenv>=1.0
+
+# Ingestion / parsing (to be used during implementation)
+beautifulsoup4>=4.12
+pyyaml>=6.0
+pydantic>=2.7
+
+# Dev / test (optional — install with: pip install -r requirements-dev.txt)
+# pytest>=8.2
+# ruff>=0.4

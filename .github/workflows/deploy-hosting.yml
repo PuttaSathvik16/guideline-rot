@@ -1,0 +1,20 @@
+# Build and deploy the static frontend to Firebase Hosting (Spark plan).
+#
+# TODO:
+# - Trigger: push to main + workflow_dispatch
+# - npm ci && npm test && npm run build (or plain static copy of web/)
+# - Inject VITE_FIREBASE_* and VITE_GEMINI_API_KEY from GitHub secrets at build time
+# - Verify build output contains no FIREBASE_SERVICE_ACCOUNT_JSON or admin credentials
+# - Deploy via FirebaseExtended/action-hosting-deploy@v0
+# - Secrets: FIREBASE_PROJECT_ID, FIREBASE_SERVICE_ACCOUNT_JSON, VITE_*
+
+name: Deploy Firebase Hosting
+
+on:
+  workflow_dispatch:
+
+jobs:
+  placeholder:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Workflow scaffold — implementation pending"

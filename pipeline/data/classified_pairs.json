@@ -1,0 +1,103 @@
+{
+  "generated_at": "2026-07-12T19:10:44.912235Z",
+  "embedding_model": "reference-only",
+  "chat_model": "reference-only",
+  "input_path": "/Users/puttasathvik/Downloads/portfolio/ Projects/Guideline Rot/ingestion/data/raw_recommendations.json",
+  "similarity_threshold": 1.0,
+  "pair_count": 6,
+  "classification_counts": {
+    "SUPERSEDES": 6
+  },
+  "pairs": [
+    {
+      "topic": "Colorectal Cancer Screening",
+      "current_record_id": "archived-colorectal-2021-45-75",
+      "prior_record_id": "archived-colorectal-2016-50-75",
+      "cosine_similarity": 1.0,
+      "current_population": "Adults aged 45 to 75 years",
+      "prior_population": "Adults aged 50 to 75 years",
+      "current_grade": "A",
+      "prior_grade": "A",
+      "current_text": "The USPSTF recommends screening for colorectal cancer in adults aged 45 to 75 years.",
+      "prior_text": "The USPSTF recommends screening for colorectal cancer starting at age 50 years and continuing until age 75 years.",
+      "relationship": "SUPERSEDES",
+      "justification": "Current guidance explicitly replaces the prior version per ingestion lineage. Population criteria updated.",
+      "classified_at": "2026-07-12T19:10:44.912079Z"
+    },
+    {
+      "topic": "Breast Cancer Screening",
+      "current_record_id": "archived-breast-2024-40-74",
+      "prior_record_id": "archived-breast-2016-50-74",
+      "cosine_similarity": 1.0,
+      "current_population": "Women aged 40 to 74 years",
+      "prior_population": "Women aged 50 to 74 years",
+      "current_grade": "B",
+      "prior_grade": "B",
+      "current_text": "The USPSTF recommends biennial screening mammography for women aged 40 to 74 years.",
+      "prior_text": "The USPSTF recommends biennial screening mammography for women aged 50 to 74 years.",
+      "relationship": "SUPERSEDES",
+      "justification": "Current guidance explicitly replaces the prior version per ingestion lineage. Population criteria updated.",
+      "classified_at": "2026-07-12T19:10:44.912181Z"
+    },
+    {
+      "topic": "Prostate Cancer Screening",
+      "current_record_id": "archived-prostate-2012-all-men",
+      "prior_record_id": "archived-prostate-2008-under-75",
+      "cosine_similarity": 1.0,
+      "current_population": "Men",
+      "prior_population": "Men younger than age 75 years",
+      "current_grade": "D",
+      "prior_grade": "I",
+      "current_text": "The USPSTF recommends against prostate-specific antigen (PSA)-based screening for prostate cancer.",
+      "prior_text": "The USPSTF concludes that the current evidence is insufficient to assess the balance of benefits and harms of prostate cancer screening.",
+      "relationship": "SUPERSEDES",
+      "justification": "Current guidance explicitly replaces the prior version per ingestion lineage. Grade changed I -> D. Population criteria updated.",
+      "classified_at": "2026-07-12T19:10:44.912187Z"
+    },
+    {
+      "topic": "Prostate Cancer Screening",
+      "current_record_id": "archived-prostate-2018-55-69",
+      "prior_record_id": "archived-prostate-2012-all-men",
+      "cosine_similarity": 1.0,
+      "current_population": "Men aged 55 to 69 years",
+      "prior_population": "Men",
+      "current_grade": "C",
+      "prior_grade": "D",
+      "current_text": "The decision about whether to be screened for prostate cancer should be an individual one.",
+      "prior_text": "The USPSTF recommends against prostate-specific antigen (PSA)-based screening for prostate cancer.",
+      "relationship": "SUPERSEDES",
+      "justification": "Current guidance explicitly replaces the prior version per ingestion lineage. Grade changed D -> C. Population criteria updated.",
+      "classified_at": "2026-07-12T19:10:44.912191Z"
+    },
+    {
+      "topic": "Prostate Cancer Screening",
+      "current_record_id": "archived-prostate-2018-70-plus",
+      "prior_record_id": "archived-prostate-2012-all-men",
+      "cosine_similarity": 1.0,
+      "current_population": "Men 70 years and older",
+      "prior_population": "Men",
+      "current_grade": "D",
+      "prior_grade": "D",
+      "current_text": "The USPSTF recommends against PSA-based screening for prostate cancer in men 70 years and older.",
+      "prior_text": "The USPSTF recommends against prostate-specific antigen (PSA)-based screening for prostate cancer.",
+      "relationship": "SUPERSEDES",
+      "justification": "Current guidance explicitly replaces the prior version per ingestion lineage. Population criteria updated.",
+      "classified_at": "2026-07-12T19:10:44.912194Z"
+    },
+    {
+      "topic": "Lung Cancer Screening",
+      "current_record_id": "archived-lung-2021-50-80-high-risk",
+      "prior_record_id": "archived-lung-2013-55-80-high-risk",
+      "cosine_similarity": 1.0,
+      "current_population": "Adults aged 50 to 80 years who have a 20 pack-year smoking history and currently smoke or have quit within the past 15 years",
+      "prior_population": "Adults aged 55 to 80 years who have a 30 pack-year smoking history and currently smoke or have quit within the past 15 years",
+      "current_grade": "B",
+      "prior_grade": "B",
+      "current_text": "The USPSTF recommends annual screening for lung cancer with low-dose computed tomography (LDCT) in adults aged 50 to 80 years who have a 20 pack-year smoking history and currently smoke or have quit within the past 15 years.",
+      "prior_text": "The USPSTF recommends annual screening for lung cancer with low-dose computed tomography in adults aged 55 to 80 years who have a 30 pack-year smoking history and currently smoke or have quit within the past 15 years.",
+      "relationship": "SUPERSEDES",
+      "justification": "Current guidance explicitly replaces the prior version per ingestion lineage. Population criteria updated.",
+      "classified_at": "2026-07-12T19:10:44.912197Z"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+/**
+ * Guideline Rot — design tokens (WHOOP-inspired, dark data-forward)
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --ds-bg: #0b0b0f;
+  --ds-surface: #16161c;
+  --ds-surface-raised: #1e1e26;
+  --ds-border: rgba(255, 255, 255, 0.06);
+  --ds-glow: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 8px 32px rgba(0, 0, 0, 0.45);
+
+  /* Text */
+  --ds-text-primary: #f2f2f7;
+  --ds-text-secondary: #9898a0;
+  --ds-text-muted: #63636c;
+
+  /* Trust states */
+  --ds-trust-high: #00f19f;
+  --ds-trust-high-dim: rgba(0, 241, 159, 0.14);
+  --ds-trust-high-glow: rgba(0, 241, 159, 0.35);
+
+  --ds-trust-mid: #ffb020;
+  --ds-trust-mid-dim: rgba(255, 176, 32, 0.14);
+  --ds-trust-mid-glow: rgba(255, 176, 32, 0.3);
+
+  --ds-trust-low: #ff4d6a;
+  --ds-trust-low-dim: rgba(255, 77, 106, 0.14);
+  --ds-trust-low-glow: rgba(255, 77, 106, 0.3);
+
+  /* Ring */
+  --ds-ring-track: #2a2a32;
+  --ds-ring-duration: 800ms;
+  --ds-ring-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Card */
+  --ds-radius-sm: 12px;
+  --ds-radius-md: 16px;
+  --ds-radius-lg: 20px;
+  --ds-padding-sm: 0.85rem 1rem;
+  --ds-padding-md: 1.15rem 1.25rem;
+  --ds-padding-lg: 1.5rem 1.35rem;
+
+  /* Typography */
+  --ds-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --ds-caption-spacing: 0.12em;
+
+  /* Layout */
+  --ds-max-width: 430px;
+  --ds-gap: 0.75rem;
+}

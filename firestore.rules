@@ -1,0 +1,27 @@
+rules_version = '2';
+
+// Public read-only dashboard data. All writes happen server-side via the
+// Firebase Admin SDK in GitHub Actions (service account), never from browsers.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /recommendations/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /corpus_health/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /corpus_health/{docId}/history/{runId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /changelog/{eventId} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}

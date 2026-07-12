@@ -1,0 +1,52 @@
+# Weekly USPSTF ingestion, trust scoring, and Firestore publish.
+# Any step that exits non-zero fails the job so stale data is not silently served.
+
+name: Refresh Pipeline
+
+on:
+  schedule:
+    # Mondays at 12:00 UTC
+    - cron: "0 12 * * 1"
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Write Firebase service account credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          CREDS_PATH="${RUNNER_TEMP}/firebase-service-account.json"
+          printf '%s' "${{ secrets.FIREBASE_SERVICE_ACCOUNT }}" > "${CREDS_PATH}"
+          echo "FIREBASE_SERVICE_ACCOUNT_PATH=${CREDS_PATH}" >> "${GITHUB_ENV}"
+
+      - name: Ingest USPSTF recommendations
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          USPSTF_API_KEY: ${{ secrets.USPSTF_API_KEY }}
+        run: python ingestion/uspstf_client.py
+
+      - name: Embed and classify recommendation pairs
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python pipeline/embed_and_classify.py
+
+      - name: Compute trust scores
+        run: python pipeline/trust_score.py
+
+      - name: Publish scores to Firestore
+        run: python firestore/writer.py

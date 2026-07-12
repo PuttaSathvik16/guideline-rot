@@ -1,0 +1,7 @@
+{
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/spotlight.test.js",
+    "build": "npm test"
+  }
+}

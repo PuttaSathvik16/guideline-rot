@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0B0B0F" />
+    <title>Guideline Rot — Design System</title>
+    <link rel="stylesheet" href="design-system/components.css" />
+    <style>
+      .sg-header {
+        padding: 1.5rem 0 1rem;
+        border-bottom: 1px solid var(--ds-border);
+        margin-bottom: 1.5rem;
+      }
+      .sg-header h1 {
+        margin: 0;
+        font-size: 1.25rem;
+        font-weight: 700;
+      }
+      .sg-header p {
+        margin: 0.35rem 0 0;
+        font-size: 0.8125rem;
+        color: var(--ds-text-muted);
+      }
+      .sg-block {
+        margin-bottom: 2rem;
+      }
+      .sg-ring-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.25rem;
+        align-items: flex-end;
+        justify-content: center;
+      }
+      .sg-ring-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .sg-ring-item .ds-label {
+        font-size: 0.6875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .sg-back {
+        display: inline-block;
+        margin-top: 1rem;
+        font-size: 0.8125rem;
+        color: var(--ds-trust-high);
+        text-decoration: none;
+      }
+      .sg-back:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body class="ds-body">
+    <div class="ds-shell">
+      <header class="sg-header">
+        <h1>Design System</h1>
+        <p>WHOOP-inspired tokens · Ring · Card · Trust states</p>
+      </header>
+
+      <section class="sg-block">
+        <h2 class="ds-section-title">Trust color system</h2>
+        <div class="ds-swatch-row">
+          <div class="ds-swatch ds-swatch--high">High 70–100</div>
+          <div class="ds-swatch ds-swatch--mid">Mid 40–69</div>
+          <div class="ds-swatch ds-swatch--low">Low 0–39</div>
+          <div class="ds-swatch ds-swatch--surface">Surface</div>
+        </div>
+      </section>
+
+      <section class="sg-block">
+        <h2 class="ds-section-title">Typography</h2>
+        <div class="ds-grid ds-grid--3">
+          <div class="ds-kpi">
+            <p class="ds-score ds-score--xl ds-trust-high">87</p>
+            <p class="ds-caption ds-kpi__caption">Trust</p>
+          </div>
+          <div class="ds-kpi">
+            <p class="ds-score ds-score--lg">42</p>
+            <p class="ds-caption ds-kpi__caption">Strain</p>
+          </div>
+          <div class="ds-kpi">
+            <p class="ds-score ds-score--sm">12</p>
+            <p class="ds-caption ds-kpi__caption">Records</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sg-block">
+        <h2 class="ds-section-title">Ring — sizes &amp; states</h2>
+        <div class="sg-ring-row" id="ring-showcase"></div>
+      </section>
+
+      <section class="sg-block">
+        <h2 class="ds-section-title">Card — hero</h2>
+        <div id="card-hero"></div>
+      </section>
+
+      <section class="sg-block">
+        <h2 class="ds-section-title">Card — grid tiles</h2>
+        <div class="ds-grid ds-grid--3" id="card-tiles"></div>
+      </section>
+
+      <section class="sg-block">
+        <h2 class="ds-section-title">Card — compact</h2>
+        <div class="ds-grid ds-grid--2" id="card-compact"></div>
+      </section>
+
+      <section class="sg-block">
+        <h2 class="ds-section-title">KPI count-up</h2>
+        <div class="ds-grid ds-grid--3" id="kpi-showcase"></div>
+      </section>
+
+      <a class="sg-back" href="index.html">← Back to dashboard</a>
+    </div>
+    <script type="module" src="style-guide.js"></script>
+  </body>
+</html>
